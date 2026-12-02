@@ -2,7 +2,7 @@
     {
         "role": "Research Intern",
         "company": "Qwen Infra, Alibaba Cloud",
-        "summary": "Research intern in Qwen Infra, working on efficient inference infrastructure for Qwen.\n- Contributed to [FlashQLA](https://github.com/QwenLM/FlashQLA), a high-performance TileLang-based linear attention kernel library for Qwen.\n- Focused on efficient GPU kernel design, including fused forward/backward kernels, GDN Chunked Prefill optimization, gate-driven context parallelism, and hardware-friendly reformulation.",
+        "summary": "Research intern in Qwen Infra, working on efficient inference and training infrastructure for Qwen.\n- Core contributor to [FlashQLA](https://github.com/QwenLM/FlashQLA), a TileLang-based linear attention kernel library for Gated DeltaNet.\n- Co-designed context-parallel kernels and partitioning strategies for long-context workloads, spanning algorithm and system levels.\n- Released the [FlashQLA tech report](https://arxiv.org/abs/2611.32039) on efficient context parallelism for GDN.",
         "range": "Mar 2026 - Present"
     },
     {

@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ partial "breadcrumbs" . }}
+<section class="resume-section p-3 p-lg-5 d-flex d-column content">
+  <div class="my-auto">
+    <h2 class="mb-0"><span class="text-primary">{{ .Title }}</span></h2>
+    {{ if .Params.authors }}
+    <p class="mb-2"><em>{{ delimit .Params.authors ", " }}</em></p>
+    {{ $hasEqualContrib := false }}
+    {{ range .Params.authors }}
+      {{ if in . "*" }}{{ $hasEqualContrib = true }}{{ end }}
+    {{ end }}
+    {{ if $hasEqualContrib }}
+    <p class="mb-2" style="font-size:0.75rem;color:#6c757d;">* Equal contribution.</p>
+    {{ end }}
+    {{ end }}
+    {{ if .Params.venue }}
+    <p class="mb-3"><strong>{{ .Params.venue }}</strong> • {{ .Params.date | dateFormat "January 2006" }}</p>
+    {{ end }}
+    <p class="mb-3">
+      {{ with .Params.arxiv }}<a href="{{ . }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fas fa-file-alt"></i> arXiv</a>{{ end }}
+      {{ with .Params.pdf }}<a href="{{ . }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fas fa-file-pdf"></i> PDF</a>{{ end }}
+      {{ with .Params.project_page }}<a href="{{ . }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fas fa-globe"></i> Project Page</a>{{ end }}
+      {{ with .Params.github }}<a href="{{ . }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fab fa-github"></i> Code</a>{{ end }}
+      {{ with .Params.video }}<a href="{{ . }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fas fa-video"></i> Video</a>{{ end }}
+      {{ with .Params.slides }}<a href="{{ . }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fas fa-desktop"></i> Slides</a>{{ end }}
+      {{ with .Params.poster }}<a href="{{ . }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fas fa-image"></i> Poster</a>{{ end }}
+      {{ with .Params.bibtex }}<a href="{{ . }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fas fa-quote-right"></i> BibTeX</a>{{ end }}
+      {{ if and (not .Params.arxiv) (not .Params.pdf) .Params.link }}<a href="{{ .Params.link }}" target="_blank" class="btn btn-sm btn-outline-primary mr-2 mb-2"><i class="fas fa-external-link-alt"></i> Link</a>{{ end }}
+    </p>
+    <div style="text-align:justify;">
+      {{ with .Params.image }}<img src="{{ . }}" style="max-height:300px;max-width:30%;float:right;margin:0 0 15px 15px;border-radius:4px;" alt="Publication figure"/>{{ end }}
+      {{ .Content }}
+    </div>
+    <p class="mt-3">
+    {{ partial "techtags" . }}
+    </p>
+  </div>
+</section>
+{{ end }}

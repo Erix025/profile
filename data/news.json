@@ -1,6 +1,11 @@
 [
     {
-        "title": "⚡ FlashQLA v0.1.1 released",
+        "title": "📄 FlashQLA tech report and v0.1.4 released",
+        "content": "The FlashQLA tech report, [*FlashQLA: Efficient Context Parallelism for Gated DeltaNet*](https://arxiv.org/abs/2611.32039), is now on arXiv, covering the decay-aware preparation, Dual CP, and Auto CP designs behind the library. Alongside it, [v0.1.4](https://github.com/QwenLM/FlashQLA/releases/tag/v0.1.4) adds FP32/TF32x3 cross-partition correction, Dual CP on consumer Blackwell (SM120/SM121), and a ZigZag inter-card CP layout.",
+        "date": "2026-11-25"
+    },
+    {
+        "title": "🔧 FlashQLA v0.1.1 released",
         "content": "FlashQLA v0.1.1 has been released, adding intra-card sequence parallelism for the backward pass and SM100 support. Check out the [GitHub repository](https://github.com/QwenLM/FlashQLA).",
         "date": "2026-06-30"
     },
@@ -10,7 +15,7 @@
         "date": "2026-05-10"
     },
     {
-        "title": "⚡ FlashQLA v0.1.0 released",
+        "title": "🚀 FlashQLA v0.1.0 released",
         "content": "FlashQLA v0.1.0 has been released as an open-source high-performance linear attention kernel library for Qwen. Check out the [GitHub repository](https://github.com/QwenLM/FlashQLA).",
         "date": "2026-04-29"
     }
